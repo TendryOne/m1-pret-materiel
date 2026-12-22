@@ -6,9 +6,9 @@
 | **Nom et prénom** |RANAIVOSON Alain Tendry Nomena |
 | **Date** | 22/12/2026 |
 | **Durée réelle** |1h55 |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/TendryOne/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** |  |
 
 ---
 
