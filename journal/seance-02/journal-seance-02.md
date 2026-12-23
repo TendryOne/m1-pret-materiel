@@ -5,10 +5,10 @@
 | **Numéro ETU** |ETU005828 |
 | **Nom et prénom** |RANAIVOSON Alain Tendry Nomena |
 | **Date** | 23/12/2026|
-| **Durée réelle** | |
+| **Durée réelle** |3h20 |
 | **Dépôt public** | https://github.com/TendryOne/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | seance 2 : partie 7  |
 | **Système et version de PHP** | 8.6.1  |
 
 ---
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | [x] |
+| Connexion et requêtes avec PDO | ☐ | ☐ | [x] | ☐ |
+| Requêtes préparées | ☐ | ☐ | [x] | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | [x] | ☐ |
+| Échappement et failles XSS | ☐ | [x] | ☐ | ☐ |
 
 ---
 
@@ -208,9 +208,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 10. Liste de contrôle avant rendu
 
-- [x ] `php init.php` recrée la base sans erreur
-- [x ] Numéro ETU renseigné en tête de journal
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-02/` du dépôt public
-- [x ] Captures dans `journal/seance-02/captures/`
+- [x] Captures dans `journal/seance-02/captures/`
 - [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [x] Tag `seance-02` créé et poussé
