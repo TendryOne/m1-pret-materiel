@@ -36,8 +36,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |21h52 | 3 | On a effectué les fonctionnalités demandés dans le cahier de charge ; on a testé les gestions d'erreurs et tout s'est bien pqssé , on a egalement vérifié le chqngement d'etat dans liste et tout est OK , et on a egqlement tenté d'emprunter unlivre deja emprunté et la gestion d'erreur mise en place a parfaitement fonctionné   | La difficulté reside su l'innattention , des bugs ont été présentes nottament un probleme de syntaxe sur l'utilisation de <?= ?> dans les balises  | Verifier de A à Z le code et faire des debogages pour localiser les erreurs |
 |23h18 | 4 | mise en place de detail.php et modification de la redirection dans formulaire.php   | Aucune difficulté rencontrée | |
 |23h40 | 5 | Les lignes identiques dans mes pages sont aux nombres de 18 lignes et on a integrer dans chaque page footer.php et header.php avec une navigation dynamique  |Aucune difficulté rencontrée  | |
-|00h05 | 6 |  | | |
-| | 7 | | | |
+|00h05 | 6 | experience éfféctué de A à z | Aucune difficulté rencontrée | |
+| 00h25| 7 | Mise en place de la fonction de recherche et filtre par etat |  Aucune difficulté rencontrée| |
 
 ### Questions posées par le TP
 
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non parce qu'une requête préparé protège seulement de l'injection sql mais pas de l'attaque XSS par exemple . Non elle ne sont pas interchangebles car elles ont une role differente dqns la protection de l'applicqtion
 
 ---
 
@@ -147,10 +147,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : J'ai donc juste ajouter une liste déroulante et donc ajouté à la query string l'etat , puis j'ai fait une requête préparé en ajoutant AND (? = '' OR etat = ?) dans la requête existante qui signifie par exemple dans cette requête que j'ai qjouté que si on veut tous les etats alors  ""="" donc c'est toujours vraie donc elle renvoie tous les états sinon si on recherche un etat disponible par exemple on passe à DIponible = "" OR etat = " Disponible " donc on retrouvera tous les etats qui sont disponible car etat = "Disponible" est vraie et le AND permet de les combiner
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : La liste déroulante contient des états prédéfinis, ce qui signifie qu'il faut modifier le code si on veut ajouter un nouvel etat.
 
 ---
 
@@ -158,38 +158,38 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+>  GET pour recuperer les donnees , et POST pour ajouter du donnees
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> pour eviter les injection sql
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> elle permet d'encoder les caracteres speciaux et donc permet d'eviter la faille XSS
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> On redirige vers POST car sinon une nouvelle requete est demandée a etre envoyee en cas de reload de la page
 
 **5. Différence entre `include` et `require`**
 
-> 
+> include ne renvoie pas une erreur mais require si . include continue de marcher en cas d'absence de du fichier demandé  tandis que require renvoie une erreur et le script est arreté
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+>  A mesure que le projet grandit, les pages risquent de devenir longues et plus difficiles à maintenir.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : L'injection sql et faille xss . L'utilité de rediriger la page et enfin l'utilité des reqêtes préparé au lieu d'utiliser des concaténations
+- **Une notion encore floue** : Tout est clair
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 0%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
+  1. 
   2.
   3.
 - **Question à poser en début de séance 3** :
@@ -198,19 +198,19 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | [x] |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | [x] |
+| Requêtes préparées | ☐ | ☐ | ☐ | [x] |
+| Traitement d'un formulaire POST | ☐ | ☐ | [x] | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | [x] |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x ] `php init.php` recrée la base sans erreur
+- [x ] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x ] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé

@@ -5,12 +5,13 @@ $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
 
 $q = $_GET['q'] ?? '';
+$etat = $_GET['etat'] ?? '';
 
 $stmt = $pdo->prepare("SELECT * FROM equipements
-        WHERE designation LIKE ? 
+        WHERE designation LIKE ?  AND (? = '' OR etat = ?)
         ORDER BY reference");
 
-$stmt->execute(["%" . $q . "%"]);
+$stmt->execute(["%" . $q . "%", $etat, $etat]);
 $equipements = $stmt->fetchAll();
 
 ?>
@@ -40,6 +41,29 @@ $equipements = $stmt->fetchAll();
           class="form-control"
           placeholder="Rechercher un équipement..."
           value="<?= e($_GET['q'] ?? '') ?>">
+        <select name="etat" class="form-select">
+
+          <option value="">Tous les états</option>
+
+          <option value="Prêté"
+            <?= $etat === 'Prêté' ? 'selected' : '' ?>>
+            Prêté
+          </option>
+
+          <option value="Disponible"
+            <?= $etat === 'Disponible' ? 'selected' : '' ?>>
+            Disponible
+          </option>
+
+          <option value="En panne"
+            <?= $etat === 'En panne' ? 'selected' : '' ?>>
+            En panne
+          </option>
+
+        </select>
+
+        <?php echo $etat ?>
+
         <button type="submit" class="btn btn-primary">
           Rechercher
         </button>
