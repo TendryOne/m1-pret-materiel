@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |21h52 | 3 | On a effectué les fonctionnalités demandés dans le cahier de charge ; on a testé les gestions d'erreurs et tout s'est bien pqssé , on a egalement vérifié le chqngement d'etat dans liste et tout est OK , et on a egqlement tenté d'emprunter unlivre deja emprunté et la gestion d'erreur mise en place a parfaitement fonctionné   | La difficulté reside su l'innattention , des bugs ont été présentes nottament un probleme de syntaxe sur l'utilisation de <?= ?> dans les balises  | Verifier de A à Z le code et faire des debogages pour localiser les erreurs |
 |23h18 | 4 | mise en place de detail.php et modification de la redirection dans formulaire.php   | Aucune difficulté rencontrée | |
 |23h40 | 5 | Les lignes identiques dans mes pages sont aux nombres de 18 lignes et on a integrer dans chaque page footer.php et header.php avec une navigation dynamique  |Aucune difficulté rencontrée  | |
-| | 6 | | | |
+|00h05 | 6 |  | | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Afficjhage des erreurs | OUI |
+| E-mail invalide | Affichage de l'erreur invalide | OUI |
+| Retour antérieur à la sortie | Affichage de l'erreur   | |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Redirection vers liste.php | OUI|
+| Actualisation (F5) après enregistrement | Demande de soumission une deuxieme fois  | OUI |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | message d'erreur equipement deja emprunte | OUI |
 
 ---
 
@@ -80,19 +80,30 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) :  
+
+$sql = "SELECT * FROM equipements
+        WHERE designation LIKE '%$q%'";
+
+$equipements = $pdo->query($sql)->fetchAll();
+- **Recherche normale** (valeur saisie et résultat) : Ordinateur -> on a eu comme resultat l'ordinateur seul
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : Dans un premier temps après avoir rechercher une designation normale tout etait OK , lorsqu'on a fait ' OR '1'='1 il a renvoyé toutes la table parce que "1"="1" est toujours vraies donc elle renvoie toutes les lignes de la table
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+ $stmt = $pdo->prepare("SELECT * FROM equipements
+        WHERE designation LIKE ? 
+        ORDER BY reference");
+
+$stmt->execute(["%" . $q . "%"]);
+$equipements = $stmt->fetchAll();
+- **Résultat après correction** : OR '1'='1 n'a plus sortie toutes les tables et a renvoyé un tqblequ vide dans equipments
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :  ligne 74  $pret['emprunteur']
+- **Valeur enregistrée** : on a enregistré alert
+- **Comportement observé dans la page** : la page a lancé un script alert xss 
+- **Explication** : Le script a été lancé comme du code normal car les balises n'ont été échappé et donc l'alert est apparue  
+- **Correction appliquée et résultat** : Après correction l'alert n'est plus apparue , en executant directement php detail.php on obtiendrait que les balises ont été encodé grace à l'echappement ainsi efféctué grace a cette fonction
 
 ---
 
