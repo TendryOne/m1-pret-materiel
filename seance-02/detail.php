@@ -48,9 +48,6 @@ if ($equipement) {
             </div>
         </div>
     </nav>
-    <pre>
-        <?= print_r($prets) ?>
-    </pre>
 
     <main class="container my-4">
         <a href="liste.php">← Retour à la liste</a>
@@ -85,6 +82,7 @@ if ($equipement) {
             <?php endif; ?>
         <?php endif; ?>
     </main>
+    <?php require __DIR__ . '/inc/footer.php' ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

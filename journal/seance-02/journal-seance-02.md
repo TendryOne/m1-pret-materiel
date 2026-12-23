@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |21h31 | 2 | Trous Complété avec succès avec mise en place des conditions pour l'affichage du tableau et aussi mise en place des conditions pour les badges  | Aucune difficulté rencontrée | |
 |21h52 | 3 | On a effectué les fonctionnalités demandés dans le cahier de charge ; on a testé les gestions d'erreurs et tout s'est bien pqssé , on a egalement vérifié le chqngement d'etat dans liste et tout est OK , et on a egqlement tenté d'emprunter unlivre deja emprunté et la gestion d'erreur mise en place a parfaitement fonctionné   | La difficulté reside su l'innattention , des bugs ont été présentes nottament un probleme de syntaxe sur l'utilisation de <?= ?> dans les balises  | Verifier de A à Z le code et faire des debogages pour localiser les erreurs |
 |23h18 | 4 | mise en place de detail.php et modification de la redirection dans formulaire.php   | Aucune difficulté rencontrée | |
-| | 5 | | | |
+|23h40 | 5 | Les lignes identiques dans mes pages sont aux nombres de 18 lignes et on a integrer dans chaque page footer.php et header.php avec une navigation dynamique  |Aucune difficulté rencontrée  | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : La principale différence entre include et require est que require renvoie une erreur si le fichier spécifié n'existe pas tandis que include continue d'executer le scrip meme si le fichier n'existe pas . le plus fragile dans le partage de fichier est que les variables peuvent utiliser le même nom de variable et ecraser la valeur du variable de l'autre fichier importé
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 

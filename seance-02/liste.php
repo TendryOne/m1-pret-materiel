@@ -18,21 +18,7 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
 </head>
 
 <body>
-  <nav class="navbar navbar-expand-lg">
-    <div class="container">
-      <a class="navbar-brand" href="liste.php">Prêt de matériel</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Afficher le menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <div class="navbar-nav">
-          <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
-          <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+
 
   <button id="theme" class="btn btn-outline-primary">
     Mode sombre
@@ -82,9 +68,7 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
 
   </main>
 
-  <footer class="border-top mt-4 py-3">
-    <p class="mb-0 text-center text-muted">© 2026 ITUniversity</p>
-  </footer>
+  <?php require __DIR__ . '/inc/footer.php' ?>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 <script src="script.js"></script>
