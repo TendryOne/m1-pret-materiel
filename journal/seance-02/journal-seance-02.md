@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 21h18 | 1 | Trous complété avec succès , et execution des fichier init.php avec verification de non suivi de data/pret.sqlite  et relancement de init.php pour voir les résultats attendus à cette 2ème lancement | Aucune difficulté rencontrée durant cette partie | |
 |21h31 | 2 | Trous Complété avec succès avec mise en place des conditions pour l'affichage du tableau et aussi mise en place des conditions pour les badges  | Aucune difficulté rencontrée | |
-| | 3 | | | |
+|21h52 | 3 | On a effectué les fonctionnalités demandés dans le cahier de charge ; on a testé les gestions d'erreurs et tout s'est bien pqssé , on a egalement vérifié le chqngement d'etat dans liste et tout est OK , et on a egqlement tenté d'emprunter unlivre deja emprunté et la gestion d'erreur mise en place a parfaitement fonctionné   | La difficulté reside su l'innattention , des bugs ont été présentes nottament un probleme de syntaxe sur l'utilisation de <?= ?> dans les balises  | Verifier de A à Z le code et faire des debogages pour localiser les erreurs |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : si on actualise on nous demande de soumettre une deuxieme fois le formulaire ; Donc non le resultat ne serait pas le même sans une redirection . c'est à dire qu'une redirection est nécessaire après une soumission
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
