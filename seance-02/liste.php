@@ -1,3 +1,11 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -33,43 +41,43 @@
   <main class="container my-4">
     <h1 class="mb-3">Équipements</h1>
     <div class="table-responsive">
-      <table class="table table-striped table-hover">
-        <thead>
-          <tr>
-            <th scope="col">Référence</th>
-            <th scope="col">Désignation</th>
-            <th scope="col">État</th>
-            <th scope="col">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>VP-001</td>
-            <td>Vidéoprojecteur</td>
-            <td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-outline-primary btn-sm" href="detail.php?item=videoprojecteur">Voir</a></td>
-          </tr>
-          <tr>
-            <td>ORDI-001</td>
-            <td>Ordinateur</td>
-            <td><span class="badge text-bg-warning">Prêté</span></td>
-            <td><a class="btn btn-outline-primary btn-sm" href="detail.php?item=ordinateur">Voir</a></td>
-          </tr>
-          <tr>
-            <td>MOUSE-001</td>
-            <td>Souris</td>
-            <td><span class="badge text-bg-danger">En panne</span></td>
-            <td><a class="btn btn-outline-primary btn-sm" href="detail.php?item=souris">Voir</a></td>
-          </tr>
-          <tr>
-            <td>CLAV-001</td>
-            <td>Clavier</td>
-            <td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-outline-primary btn-sm" href="detail.php?item=clavier">Voir</a></td>
-          </tr>
-          <!-- à ajouter : 3 autres équipements -->
-        </tbody>
-      </table>
+      <?php if (count($equipements) >= 0) : ?>
+
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th scope="col">Référence</th>
+              <th scope="col">Désignation</th>
+              <th scope="col">État</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($equipements as $eq): ?>
+              <tr>
+                <td><?= e($eq['reference']) ?></td>
+                <td><?= e($eq['designation']) ?></td>
+
+                <td>
+                  <?php if ($eq['etat'] === "Disponible") : ?>
+                    <span class="badge text-bg-success"><?= e($eq['etat']) ?></span>
+                  <?php elseif ($eq['etat'] === "Prêté") : ?>
+                    <span class="badge text-bg-warning"><?= e($eq['etat']) ?></span>
+                  <?php else : ?>
+                    <span class="badge text-bg-danger"><?= e($eq['etat']) ?></span>
+                  <?php endif ?>
+
+                </td>
+                <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        <?php else : ?>
+          <div>
+            <p>Aucun equipements</p>
+          </div>
+        <?php endif ?>
+        </table>
     </div>
 
   </main>

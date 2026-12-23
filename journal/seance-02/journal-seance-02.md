@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 21h18 | 1 | Trous complété avec succès , et execution des fichier init.php avec verification de non suivi de data/pret.sqlite  et relancement de init.php pour voir les résultats attendus à cette 2ème lancement | Aucune difficulté rencontrée durant cette partie | |
-| | 2 | | | |
+|21h31 | 2 | Trous Complété avec succès avec mise en place des conditions pour l'affichage du tableau et aussi mise en place des conditions pour les badges  | Aucune difficulté rencontrée | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Il n'y a aucune différence entre ces deux syntaxe , juste que `<?= ... ?>` est une syntaxe raccourci de `<?php echo ... ?>` . `(int)` permet de faire une conversion de `$eq['id']` en un entier si par exemple `$eq['id']` est est une chaine caractère à cause d'une conversion i,mplicite
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
