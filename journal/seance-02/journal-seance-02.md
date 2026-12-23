@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 21h18 | 1 | Trous complété avec succès , et execution des fichier init.php avec verification de non suivi de data/pret.sqlite  et relancement de init.php pour voir les résultats attendus à cette 2ème lancement | Aucune difficulté rencontrée durant cette partie | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Aucune différence n'a été constaté durant les 2 lancement dû au requête sql dans schema.sql qui drop les tables s'ils existent et donc les données ainsi rentré sont egalement effacés , ce qui fait que on n'a pas d'erreur ou quelques choses d'inhabituels durant les 2 lancements . Le fichier .sqlite n'est pqs versionné à cause du .gitignore . PDO::ERRMODE_EXCEPTION est celui qui renvoie l'exception ou l'erreur si erreur il y a . 
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
