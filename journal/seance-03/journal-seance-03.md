@@ -40,8 +40,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |22h07 | 2 | Trous  complétés et mise en place des actions provisoires avec mise en place de  index.php pour  gerer le tout   avec la fonction repartir | Aucune   | |
 |22H57 | 3 | Realisations  et respect du cahier de charge de A a Z | fonctions vue() , et la refactorisation total  des templates  | Consultation  de chat gpt sur les fonctions natifs de php que je ne connaissais pas , et realisation 1 par 1 des  pages demandées en copiant chaque code avec certaines modifications pour  plus de clarté dans le code  |
 |00h20 | 4 |  Test de chaque routes à tester avec CURL | Aucune difficulté | |
-|00h36 | 5 | | | |
-| | 6 | | | |
+|00h36 | 5 | Test éfféctué sur l'exposition de la base de données depuis le anvigateur | Aucune difficulté | |
+|00h50 | 6 | | | |
 
 ### Questions posées par le TP
 
@@ -59,7 +59,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Tous les fichiers sensibles doivent être placés en dehors du dossier public , afin qu'ils ne soient pas directement accessibles par les utilisateurs.
 
 ---
 
@@ -81,10 +81,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : telechargement automatique de pret.sqlite lors du test en  allant vers http://localhost:8000/pret.sqlite
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : les  codes obtenus  sont 404 
+- **Explication du risque** : Lorsque que la base de donnée a ete placée dans le dossier public , on a pu  telecharger le fichier sqlite directement  en tapant  le lien  
+- **Règle d'architecture retenue** : Seuls les fichiers nécessaires ouvert aux public doivent être placés dans le dossier public/. Les fichiers de configuration etc ... doivent rester en dehors de ce dossier pour empêcher leur accès depuis  le navigateur de l'utilisateur
 
 ---
 
