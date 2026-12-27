@@ -35,6 +35,12 @@
     </nav>
 
     <main class="container my-4">
+        <?php if (isset($_SESSION['message_flash'])): ?>
+            <div class="alert alert-success" role="status">
+                <?= e($_SESSION['message_flash']) ?>
+            </div>
+            <?php unset($_SESSION['message_flash']); ?>
+        <?php endif; ?>
         <?= $contenu ?>
     </main>
 

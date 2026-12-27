@@ -159,6 +159,7 @@ function action_enregistrer(): void
         throw $exception;
     }
 
+    $_SESSION['message_flash'] = 'Prêt enregistré.';
     rediriger('/equipements/' . $equipmentId);
 }
 
@@ -205,6 +206,7 @@ function action_retour(int $id): void
         throw $exception;
     }
 
+    $_SESSION['message_flash'] = 'Retour enregistré.';
     rediriger('/equipements/' . $id);
 }
 

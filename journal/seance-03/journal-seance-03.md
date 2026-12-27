@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |22H57 | 3 | Realisations  et respect du cahier de charge de A a Z | fonctions vue() , et la refactorisation total  des templates  | Consultation  de chat gpt sur les fonctions natifs de php que je ne connaissais pas , et realisation 1 par 1 des  pages demandées en copiant chaque code avec certaines modifications pour  plus de clarté dans le code  |
 |00h20 | 4 |  Test de chaque routes à tester avec CURL | Aucune difficulté | |
 |00h36 | 5 | Test éfféctué sur l'exposition de la base de données depuis le anvigateur | Aucune difficulté | |
-|00h50 | 6 | | | |
+|00h50 | 6 |  Defi B avec une message flash de confirmation de pret | Aucune difficulte | |
 
 ### Questions posées par le TP
 
@@ -133,10 +133,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : J'ai démarré la session dans `public/index.php`. Après l'enregistrement d'un prêt ou d'un retour, j'ai placé un message dans `$_SESSION['message_flash']` avant la redirection. La mise en page affiche ensuite le message puis l'efface de la session.
+- **Résultat** (captures dans `journal/seance-03/captures/`) : 
+- **Limites constatées** : La session ne conserve qu'un seul message flash 
 
 ---
 
