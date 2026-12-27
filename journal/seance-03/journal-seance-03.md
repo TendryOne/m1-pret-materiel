@@ -5,10 +5,10 @@
 | **Numéro ETU** |ETU005828  |
 | **Nom et prénom** |RANAIVOSON Alain Tendry Nomena  |
 | **Date** | 27/12/26  |
-| **Durée réelle** | |
+| **Durée réelle** | 3h44min |
 | **Dépôt public** | https://github.com/TendryOne/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | seance 3 : derniere rectification |
 | **Système et version de PHP** | 8.1.6 |
 
 ---
@@ -172,33 +172,35 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 9. Bilan
 
 - **Une notion maintenant claire** : Je commence à comprendre que `repartir()` parcourt les routes et appelle l’action correspondante selon la méthode et le chemin.
-- **Une notion encore floue** : Le fonctionnement détaillé de `repartir()`, notamment comment les paramètres capturés sont transmis à l’action, reste à consolider.
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : Aucune identifiée pour le moment.
+- **Une notion encore floue** : Le fonctionnement détaillé de `repartir()`, notamment comment les paramètres capturés sont transmis à l’action
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne):
 - **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois limites de mon code actuel (pour la séance 4)** :
   1. Les fonctions sont globales, ce qui peut entraîner des conflits de noms.
   2. Les requêtes SQL sont directement dans les actions, au lieu d’être dans une couche dédiée.
-  3. Les formulaires POST n’ont pas de protection contre les requêtes CSRF.
+
+  3.
+
 - **Question à poser en début de séance 4** : Comment séparer les requêtes SQL des actions et tester les actions du routeur ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | [x] |
+| Écrire une expression régulière simple | ☐ | ☐ | ☐ |[x] |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | [x] | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | [x] | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | [x] |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
