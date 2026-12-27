@@ -36,9 +36,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|21h36 | 1 | - Dans tous les adresse visitées , la méthode ne change pas , le chemin et l'uri change en fonction de l'adresse qu'on inscrit et requete est seulement présente si on ajoute un query - Mise en place de  config.php et aussi  on a fait en sorte que  la connexion ne soit ouverte qu'une seule fois par requete  | | |
-| | 2 | | | |
-| | 3 | | | |
+|21h36 | 1 | - Dans tous les adresse visitées , la méthode ne change pas , le chemin et l'uri change en fonction de l'adresse qu'on inscrit et requete est seulement présente si on ajoute un query - Mise en place de  config.php et aussi  on a fait en sorte que  la connexion ne soit ouverte qu'une seule fois par requete  | Aucune difficulté rencontrés | |
+|22h07 | 2 | Trous  complétés et mise en place des actions provisoires avec mise en place de  index.php pour  gerer le tout   avec la fonction repartir | Aucune   | |
+|22H57 | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -51,7 +51,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : il est utilisé pour decomposer un tableau . On distingue 404 et 405 car ils donnent des erreurs différentes ..L'intéret de convertir les paramètres en entiers est parce que dans routes on a défini grace aux regex que l'on ne  veut que des chiffres et aussi dans les fonctions actions , on a egalement typés pour que l'on ne recoit que des entiers
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -94,13 +94,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2  niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 10min , je connaissais pas vraiment l'utilit'2 de static  mais  je savais que  c'était ce qu'on devait utilisé car j'avais déjà utiliser dans un de  mes projets
+- **Prompt envoyé** : quelle est la vraie utilité de static dans la declaration de pdo?
+- **Réponse retenue (résumé)** :static conserve la valeur entre les appels successifs.
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : est avec une fonction PHP appelée plusieurs fois pour observer la conservation de la valeur
+- **Apprentissage (une phrase, avec vos mots)** : J'ai compris que static permet à une variable locale de mémoriser sa dernière valeur entre les appels d'une fonction
 
 ### Échange n° 2
 
@@ -122,7 +122,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Warning: Constant DB_FILE already defined, this will be an error in PHP 9 in D:\ITU\m1-pret-materiel\seance-03\src\db.php on line 2 form | DB_file étaient dupliqués  | effacement de DB_FILE dans  db.php car il existe déjà dans config.php | Bien vérifier chaque fichier quand  on  fait des changements |
+| Uncaught Error: Call to undefined function erreur() in D:\ITU\m1-pret-materiel\seance-03\src\router.php:24 Stack trace: #0 D:\ITU\m1-pret-materiel\seance-03\public\index.php(12): repartir('GET', '/equipements/ab...', Array) #1 {main} thrown in D:\ITU\m1-pret-materiel\seance-03\src\router.php on line 24| Erreur() n'etait pas encore défini à ce stade | Définir la fonction  dans  la prochaine partie  | regarder  les fichiers en rouge dans IDE|
 
 ---
 
