@@ -1,161 +1,65 @@
-<?php
-require_once __DIR__ . '/inc/db.php';
+<h1 class="mb-3">Nouveau prêt</h1>
 
-$pdo = connecter();
+<?php if ($erreurs): ?>
+    <div class="alert alert-danger" role="alert">
+        <ul class="mb-0">
+            <?php foreach ($erreurs as $message): ?>
+                <li><?= e($message) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
 
-$Available_equipements = $pdo->query("SELECT * FROM equipements WHERE etat='Disponible' ")->fetchAll();
+<form action="<?= e(url('/prets/nouveau')) ?>" method="post">
+    <div class="mb-3">
+        <label class="form-label" for="emprunteur">Nom de l’emprunteur</label>
+        <input class="form-control" type="text" id="emprunteur" name="emprunteur"
+            value="<?= e($valeurs['emprunteur']) ?>" required>
+    </div>
 
-$emprunteur = $_POST['emprunteur'] ?? '';
-$email = $_POST['email'] ?? "";
-$date_sortie =  $_POST['date_sortie'] ?? "";
-$date_retour_prevue = $_POST['date_retour_prevue'] ?? "";
-$equipment_input = $_POST["equipment"] ?? "";
-$equipment_selected = $_POST['equipment'] ?? $_GET['equipment'] ?? null;
-$remarques = $_POST['remarques'] ?? '';
+    <div class="mb-3">
+        <label class="form-label" for="email">E-mail</label>
+        <input class="form-control" type="email" id="email" name="email"
+            value="<?= e($valeurs['email']) ?>" required>
+    </div>
 
-$Error = [];
+    <div class="mb-3">
+        <label class="form-label" for="equipment">Équipement</label>
+        <select class="form-select" id="equipment" name="equipment" required>
+            <option value="">Choisir un équipement disponible</option>
+            <?php $selectionPresente = false; ?>
+            <?php foreach ($equipements as $equipement): ?>
+                <?php if ((string) $equipement['id'] === $valeurs['equipment']) { $selectionPresente = true; } ?>
+                <option value="<?= (int) $equipement['id'] ?>"
+                    <?= (string) $equipement['id'] === $valeurs['equipment'] ? 'selected' : '' ?>>
+                    <?= e($equipement['reference']) ?> — <?= e($equipement['designation']) ?>
+                </option>
+            <?php endforeach; ?>
+            <?php if ($valeurs['equipment'] !== '' && !$selectionPresente): ?>
+                <option value="<?= e($valeurs['equipment']) ?>" selected>
+                    Équipement sélectionné indisponible
+                </option>
+            <?php endif; ?>
+        </select>
+    </div>
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!$emprunteur) {
-        $Error[] = "Le nom est obligatoire";
-    }
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label" for="date_sortie">Date de sortie</label>
+            <input class="form-control" type="date" id="date_sortie" name="date_sortie"
+                value="<?= e($valeurs['date_sortie']) ?>" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label" for="date_retour_prevue">Retour prévu</label>
+            <input class="form-control" type="date" id="date_retour_prevue" name="date_retour_prevue"
+                value="<?= e($valeurs['date_retour_prevue']) ?>" required>
+        </div>
+    </div>
 
-    if (!$email) {
-        $Error[] = "email obligatoire";
-    }
+    <div class="mb-3">
+        <label class="form-label" for="remarques">Remarques</label>
+        <textarea class="form-control" id="remarques" name="remarques" rows="3"><?= e($valeurs['remarques']) ?></textarea>
+    </div>
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $Error[] = "L'adresse email est invalide.";
-    }
-
-    if (!$date_sortie) {
-        $Error[] = "La date de sortie est obligatoire.";
-    }
-
-    // Vérifier la date de retour
-    if (!$date_retour_prevue) {
-        $Error[] = "La date de retour prévue est obligatoire.";
-    }
-
-
-    if ($date_sortie && $date_retour_prevue && $date_retour_prevue < $date_sortie) {
-        $Error[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
-    }
-
-    $stmt = $pdo->prepare(
-        "SELECT * FROM equipements WHERE id = ? AND etat = 'Disponible'"
-    );
-
-    $stmt->execute([$equipment_input]);
-
-    $isEquipmentAvailable = $stmt->fetch();
-
-
-    if (!$isEquipmentAvailable) {
-        $Error[] = "Cet équipement n'existe pas ou n'est plus disponible.";
-    }
-
-    if (count($Error) <= 0) {
-        try {
-            $pdo->beginTransaction();
-
-            $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ? AND etat = 'Disponible'");
-            $stmt->execute([$equipment_input]);
-
-            $stmt = $pdo->prepare(
-                'INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
-                 VALUES (?, ?, ?, ?, ?, ?)'
-            );
-            $stmt->execute([
-                $equipment_input,
-                $emprunteur,
-                $email,
-                $date_sortie,
-                $date_retour_prevue,
-                $remarques,
-            ]);
-
-            $pdo->commit();
-        } catch (Throwable $exception) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-
-            throw $exception;
-        }
-
-        header('Location: detail.php' . "?id=$equipment_selected");
-        exit;
-    }
-}
-
-?>
-
-
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <title>Nouveau prêt | Prêt de matériel</title>
-</head>
-
-<body>
-    <?php require __DIR__ . "/inc/header.php" ?>
-    <main class="container my-4">
-        <h1 class="mb-3">Nouveau prêt</h1>
-        <form action="formulaire.php" method="post">
-            <div class="mb-3">
-                <label class="form-label" for="emprunteur">Nom de l'emprunteur</label>
-                <input class="form-control" type="text" id="emprunteur" name="emprunteur" value="<?= e($emprunteur) ?>">
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label" for="email">E-mail</label>
-                <input class="form-control" type="email" id="email" name="email" value="<?= e($email) ?>">
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label" for="equipement">Équipement</label>
-                <select class="form-select" id="equipement" name="equipment">
-                    <?php foreach ($Available_equipements as $equipment): ?>
-                        <option value="<?= e((string) $equipment['id']) ?>" <?= (int) $equipment_selected === (int) $equipment['id'] ? 'selected' : '' ?>><?= e($equipment['reference']) ?> - <?= e($equipment['designation']) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-
-
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label class="form-label" for="date_sortie">Date de sortie</label>
-                    <input class="form-control" type="date" id="date_sortie" name="date_sortie" value="<?= e($date_sortie) ?>">
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label class="form-label" for="date_retour">Retour prévu</label>
-                    <input class="form-control" type="date" id="date_retour" name="date_retour_prevue" value="<?= e($date_retour_prevue) ?>">
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label" for="remarques">Remarques</label>
-                <textarea class="form-control" id="remarques" name="remarques" rows="3"><?= e($remarques) ?></textarea>
-            </div>
-
-            <button class="btn btn-primary" type="submit">Enregistrer le prêt</button>
-        </form>
-
-        <?php foreach ($Error as $e) : ?>
-            <p><?= e($e) ?></p>
-        <?php endforeach ?>
-    </main>
-
-    <?php require __DIR__ . '/inc/footer.php' ?>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-<script src="script.js"></script>
-
-</html>
+    <button class="btn btn-primary" type="submit">Enregistrer le prêt</button>
+</form>

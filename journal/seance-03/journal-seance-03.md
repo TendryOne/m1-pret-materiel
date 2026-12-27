@@ -38,8 +38,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 |21h36 | 1 | - Dans tous les adresse visitées , la méthode ne change pas , le chemin et l'uri change en fonction de l'adresse qu'on inscrit et requete est seulement présente si on ajoute un query - Mise en place de  config.php et aussi  on a fait en sorte que  la connexion ne soit ouverte qu'une seule fois par requete  | Aucune difficulté rencontrés | |
 |22h07 | 2 | Trous  complétés et mise en place des actions provisoires avec mise en place de  index.php pour  gerer le tout   avec la fonction repartir | Aucune   | |
-|22H57 | 3 | | | |
-| | 4 | | | |
+|22H57 | 3 | Realisations  et respect du cahier de charge de A a Z | fonctions vue() , et la refactorisation total  des templates  | Consultation  de chat gpt sur les fonctions natifs de php que je ne connaissais pas , et realisation 1 par 1 des  pages demandées en copiant chaque code avec certaines modifications pour  plus de clarté dans le code  |
+|00h20 | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -55,7 +55,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse :Un seul fichier PHP est accessible directement depuis le navigateur : public/index.php, Les anciennes pages répétaient l'en-tête, navigation et pied de page quón a  ecrit dans layout.php
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -104,13 +104,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 3  
+- **Essai seul avant le prompt (durée, résultat)** : 2 min ,  je ne maîtrisais pas encore le rôle de ces fonctions ni leur utilisation.
+- **Prompt envoyé** : quelles sont ces fonctions extract , ob _start et ob_et_clean en php et donne moi leur utilites
+- **Réponse retenue (résumé)** : extract() transforme les clés d'un tableau associatif en variables PHP.ob_start() démarre la mise en mémoire tampon pour capturer les sorties générées par PHP.ob_get_clean() récupère le contenu du buffer sous forme de chaîne de caractères, puis ferme le buffer.
+Ces trois fonctions peuvent être combinées pour charger un template PHP, récupérer son HTML et l'intégrer dans une mise en page commune.
+- **Réponse rejetée ou modifiée, avec la raison** : Les premières explications ont été adaptées pour mieux comprendre l'utilisation de EXTR_SKIP qi permettent de  ne pas ecraser les variables  existantes,
+- **Vérification effectuée (documentation, test, relecture du code)** :  Documentation consultée pour extract().
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris que extract() permet de transformer un tableau associatif en variables, tandis que ob_start() et ob_get_clean() permettent de capturer le HTML pour faire un template
+
+
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
