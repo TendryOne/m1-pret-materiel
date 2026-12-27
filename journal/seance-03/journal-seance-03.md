@@ -26,7 +26,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Notions de sécurité d'un serveur web | ☐ | ☐ | [x] | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
-- fichier mal organisé  
+- Les pages sont organisées sous forme « une page, un fichier », avec beaucoup de répétitions.
+- Le SQL et les requêtes PDO sont dispersés dans plusieurs fichiers.
+- Le routage repose sur plusieurs points d’entrée directement accessibles
 
 ---
 
@@ -34,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|21h36 | 1 | - Dans tous les adresse visitées , la méthode ne change pas , le chemin et l'uri change en fonction de l'adresse qu'on inscrit et requete est seulement présente si on ajoute un query - Mise en place de  config.php et aussi  on a fait en sorte que  la connexion ne soit ouverte qu'une seule fois par requete  | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -45,7 +47,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Après l'utilisation de rtrim les deux chemins sont identiques tandis q'avant ils étaient considérés comme 2 chemins différents . Public est passé en tacine car on a fait php -S localhost:8000 -t public et le -t indique le dossier  racine du serveur 
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
