@@ -144,41 +144,42 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+>  le point d'entrée unique est le dossier public  , le problème est surtout  le problème de sécurité et aussi logique et template maintenant séparé 
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+>  il est le seul dossier exposé parce qu'il contient le seul dossier qu'on veut exposer aux  publiques  
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> il contient le chemin demandé par l'utilisateur et on l'isole avec parse_url()
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : ressource  non trouvée , 405 : Methodes non  autorisée
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+>  ob_start() et ob_get_clean() permettent de capturer le HTML pour faire un template HTML
+
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Les fonctions sont globales leurs noms peuvent entrer en conflit .Les requêtes SQL sont dans actions.php : l’accès aux données et le traitement des actions ne sont pas séparés
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Je commence à comprendre que `repartir()` parcourt les routes et appelle l’action correspondante selon la méthode et le chemin.
+- **Une notion encore floue** : Le fonctionnement détaillé de `repartir()`, notamment comment les paramètres capturés sont transmis à l’action, reste à consolider.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : Aucune identifiée pour le moment.
+- **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Les fonctions sont globales, ce qui peut entraîner des conflits de noms.
+  2. Les requêtes SQL sont directement dans les actions, au lieu d’être dans une couche dédiée.
+  3. Les formulaires POST n’ont pas de protection contre les requêtes CSRF.
+- **Question à poser en début de séance 4** : Comment séparer les requêtes SQL des actions et tester les actions du routeur ?
 
 ### Niveau perçu après la séance
 
