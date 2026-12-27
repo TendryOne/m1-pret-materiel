@@ -39,8 +39,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |21h36 | 1 | - Dans tous les adresse visitées , la méthode ne change pas , le chemin et l'uri change en fonction de l'adresse qu'on inscrit et requete est seulement présente si on ajoute un query - Mise en place de  config.php et aussi  on a fait en sorte que  la connexion ne soit ouverte qu'une seule fois par requete  | Aucune difficulté rencontrés | |
 |22h07 | 2 | Trous  complétés et mise en place des actions provisoires avec mise en place de  index.php pour  gerer le tout   avec la fonction repartir | Aucune   | |
 |22H57 | 3 | Realisations  et respect du cahier de charge de A a Z | fonctions vue() , et la refactorisation total  des templates  | Consultation  de chat gpt sur les fonctions natifs de php que je ne connaissais pas , et realisation 1 par 1 des  pages demandées en copiant chaque code avec certaines modifications pour  plus de clarté dans le code  |
-|00h20 | 4 | | | |
-| | 5 | | | |
+|00h20 | 4 |  Test de chaque routes à tester avec CURL | Aucune difficulté | |
+|00h36 | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -67,15 +67,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` |retourne 200 |Oui |
+| `GET /equipements/` |retourne 200  | Oui |
+| `GET /equipements/3?q=x` |retourne 200 | Oui |
+| `GET /equipements/999` |retourne 404 | oui |
+| `GET /equipements/abc` |retourne 404 |oui |
+| `POST /equipements` |retounre 404 | oui |
+| `GET /prets/3/retour` | retourne 404 | oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | retourne 409 conflict |  oui |
+| `GET /index.php` | retourne 404 |oui|
 
 ---
 
