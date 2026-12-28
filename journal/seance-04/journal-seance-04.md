@@ -37,8 +37,8 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 | 10h32| 1 | Refactorisation et mise en place des methodes de Equipements dans models/equipements en utilisant la Class Database et les méthodes statiques qui y  sont rattachés | Aucune difficulté rencontrés| |
 |10h59 | 2 |Trous completes et deplacement de config.php dans config/ et mise en place puis suppression du script essai.php pour effectuer le test de  autoload | Aucune difficulté rencontré | |
 |11h30 | 3 | Mise en place de Request, Controller, Router et des contrôleurs Accueil, Equipement et Pret, puis déplacement des requêtes SQL dans les modèles. | Aucune difficulté majeure | Répartition des méthodes selon les responsabilités MVC et tests des routes avec curl. |
-| | 4 | | | |
-| | 5 | | | |
+|12h53 | 4 | Création de tests unitaires des modèles sur une base SQLite temporaire, avec vérification des méthodes d’équipement et de prêt. | Risque de modifier la vraie base pendant les tests | Utilisation de DB_FILE temporaire avant le chargement de la configuration, puis suppression de ce fichier. |
+|13h29 | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -57,7 +57,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : le routage, les réponses HTTP, les redirections, les sessions, ni le rendu des vues car ces éléments nécessitent une requête HTTP ou un serveur comme php -S
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -69,11 +69,11 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 14 vérifications écrites, 14 réussies | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucun résultat | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Aucun résultat | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucun résultat | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | `/` : 200, `/equipements/999` : 404, `/equipements/abc` : 404, POST sur une adresse interdite : 405, retour : 302 | Oui |
 
 ---
 
@@ -98,6 +98,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : J’ai rejeté les propositions qui plaçaient du SQL dans les contrôleurs ou qui validaient le formulaire hors de Pret::valider(), car elles ne respectaient pas le cahier des charges.
 - **Vérification effectuée (documentation, test, relecture du code)** : J’ai relu les fichiers MVC et vérifié les règles du cahier des charges avec des recherches sur les contrôleurs, les vues et les modèles.
 - **Apprentissage (une phrase, avec vos mots)** : J’ai compris que chaque classe doit avoir une responsabilité précise : le contrôleur orchestre, le modèle manipule les données et la vue affiche uniquement le résultat.
+
+### Échange n° 2
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes , j’ai commencé à écrire les vérifications des modèles, mais je ne savais pas comment isoler les tests avec une base temporaire ni comment fermer correctement SQLite sous Windows.
+- **Prompt envoyé** : « Explique simplement comment écrire un test PHP pour les modèles avec une base SQLite temporaire, sans me donner ou ecrire la reponse complete mais juste pour me guider »
+- **Réponse retenue (résumé)** : Il faut définir `DB_FILE` avant de charger la configuration, créer la base temporaire avec `schema.sql`, appeler les méthodes des modèles, compter les résultats avec une fonction de vérification, puis supprimer la base temporaire.
+- **Réponse rejetée ou modifiée, avec la raison** : J’ai adapté les explications au script demandé et évité une bibliothèque de tests externe. J’ai aussi ajouté les vérifications spécifiques aux méthodes `tous()`, `trouver()`, `disponibles()`, `valider()`, `enregistrer()` et `rendre()`.
+- **Vérification effectuée (documentation, test, relecture du code)** : J’ai exécuté `php tests/modeles.php`, obtenu 14 vérifications réussies et vérifié que la base temporaire était supprimée sans modifier la base réelle.
+- **Apprentissage (une phrase, avec vos mots)** : Les tests des modèles permettent de vérifier les données et les règles métier directement, avec une base isolée, sans passer par les contrôleurs ni le navigateur.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
