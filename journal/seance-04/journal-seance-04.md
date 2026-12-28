@@ -39,8 +39,8 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 |11h30 | 3 | Mise en place de Request, Controller, Router et des contrôleurs Accueil, Equipement et Pret, puis déplacement des requêtes SQL dans les modèles. | Aucune difficulté majeure | Répartition des méthodes selon les responsabilités MVC et tests des routes avec curl. |
 |12h53 | 4 | Création de tests unitaires des modèles sur une base SQLite temporaire, avec vérification des méthodes d’équipement et de prêt. | Risque de modifier la vraie base pendant les tests | Utilisation de DB_FILE temporaire avant le chargement de la configuration, puis suppression de ce fichier. |
 |13h29 | 5 | Ajout de la règle des 14 jours dans `Pret::valider()` et réalisation des trois audits de dépendances. | Aucune difficulté majeure | Validation centralisée dans le modèle, puis vérification avec grep. |
-|14h03 | 6 | | | |
-
+|14h03 | 6 | Réalisation du défi C : ajout d’une réponse JSON pour `GET /api/equipements`. | Vérifier le format de réponse et l’en-tête HTTP | test en ouvrant php-s en allant vers local /api/equipements |
+  
 ### Questions posées par le TP
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
@@ -125,10 +125,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : Ajout de `json()` dans le contrôleur de base, puis d’une action d’API dans `EquipementController` et de la route `GET /api/equipements`.
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : L’API expose seulement la liste complète des équipements ; elle ne gère pas encore la pagination ni les filtres.
 
 ---
 
@@ -136,51 +136,51 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modèle gère les données et les règles métier , la vue affiche les données , le contrôleur reçoit la requête et coordonne modèle et vue.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Le contrôleur peut appeler le modèle et choisir une vue , le modèle ne dépend ni du contrôleur ni de la vue.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur inclut automatiquement le fichier d’une classe utilisée , son espace de noms et son nom indiquent son chemin et son fichier.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Pour vérifier rapidement les règles métier et les données, indépendamment des vues et des requêtes HTTP.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode `static` s’appelle sur la classe, comme `Equipement::tous()` , une méthode d’instance s’appelle sur un objet, comme `$this->vue()`.
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Le routeur et le chargeur automatique sont rudimentaires ; le projet ne fournit pas d’outils intégrés avancés pour gérer les erreurs et tester les contrôleurs.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le contrôleur coordonne la requête, le modèle et la vue.
+- **Une notion encore floue** : Comment le routeur appelle dynamiquement la méthode du contrôleur et lui transmet les paramètres capturés.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `app/core/Router.php`, ligne 31 : `$controleur->$methodeControleur(...array_map('intval', $captures));`
+- **Part du travail assistée par l'IA** (estimation en %) : Environ 60 %.
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Le routeur et la déclaration des routes.
+  2. Le chargement automatique des classes.
+  3. Le rendu des vues et la gestion des réponses HTTP.
+- **Question à poser en début de séance 5** : Comment un framework fournit-il ces outils et organise-t-il le code MVC ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | [x] | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | [x] | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ |[x] | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ |[x] | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | [x] | ☐ | ☐ |
 
 ---
 
