@@ -34,7 +34,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 10h32| 1 | Refactorisation et mise en place des methodes de Equipements dans models/equipements en utilisant la Class Database et les méthodes statiques qui y  sont rattachés | Aucune difficulté rencontrés| |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -45,7 +45,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : `static` devant une méthode signifie  que cette methode appartient à cette classe . La connexion est consérvée dans une  propriété statique pour que la chaque requete utilise la meme à chaque appel au lieu d'en ouvrir une nouvelle. `self::` appelle une methode statique de d'une classe tandis que `$this->` appelle une méthode d'une instance
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
