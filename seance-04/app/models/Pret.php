@@ -45,6 +45,17 @@ class Pret
         ) {
             $erreurs[] = 'La date de retour ne peut pas être antérieure à la date de sortie.';
         }
+        if (
+            ($valeurs['date_sortie'] ?? '') !== ''
+            && ($valeurs['date_retour_prevue'] ?? '') !== ''
+            && $valeurs['date_retour_prevue'] >= $valeurs['date_sortie']
+        ) {
+            $sortie = new \DateTimeImmutable($valeurs['date_sortie']);
+            $retour = new \DateTimeImmutable($valeurs['date_retour_prevue']);
+            if ($sortie->diff($retour)->days > 14) {
+                $erreurs[] = 'La durée du prêt ne peut pas dépasser 14 jours.';
+            }
+        }
 
         $equipementId = filter_var($valeurs['equipment'] ?? '', FILTER_VALIDATE_INT);
         if (

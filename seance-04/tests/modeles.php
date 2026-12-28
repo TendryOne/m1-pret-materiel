@@ -64,6 +64,13 @@ try {
         'valider() rejette un équipement déjà prêté'
     );
 
+    $dureeInvalide = $valeursValides;
+    $dureeInvalide['date_retour_prevue'] = '2027-01-12';
+    verifier(
+        in_array('La durée du prêt ne peut pas dépasser 14 jours.', Pret::valider($dureeInvalide), true),
+        'valider() rejette un prêt dépassant 14 jours'
+    );
+
     verifier(Pret::enregistrer($valeursValides), 'enregistrer() crée le prêt');
     verifier(Equipement::trouver(1)['etat'] === 'Prêté', 'enregistrer() change l’état en Prêté');
 

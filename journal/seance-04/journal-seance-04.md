@@ -38,8 +38,8 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 |10h59 | 2 |Trous completes et deplacement de config.php dans config/ et mise en place puis suppression du script essai.php pour effectuer le test de  autoload | Aucune difficulté rencontré | |
 |11h30 | 3 | Mise en place de Request, Controller, Router et des contrôleurs Accueil, Equipement et Pret, puis déplacement des requêtes SQL dans les modèles. | Aucune difficulté majeure | Répartition des méthodes selon les responsabilités MVC et tests des routes avec curl. |
 |12h53 | 4 | Création de tests unitaires des modèles sur une base SQLite temporaire, avec vérification des méthodes d’équipement et de prêt. | Risque de modifier la vraie base pendant les tests | Utilisation de DB_FILE temporaire avant le chargement de la configuration, puis suppression de ce fichier. |
-|13h29 | 5 | | | |
-| | 6 | | | |
+|13h29 | 5 | Ajout de la règle des 14 jours dans `Pret::valider()` et réalisation des trois audits de dépendances. | Aucune difficulté majeure | Validation centralisée dans le modèle, puis vérification avec grep. |
+|14h03 | 6 | | | |
 
 ### Questions posées par le TP
 
@@ -61,7 +61,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Deux fichiers ont été modifiés : `app/models/Pret.php` pour la règle et `tests/modeles.php` pour son test. En séance 2, plusieurs fichiers auraient dû être modifiés : formulaire, validation/action et affichage des erreurs. Le MVC concentre donc la modification dans le modèle.
 
 ---
 
@@ -69,7 +69,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | 14 vérifications écrites, 14 réussies | Oui |
+| Nombre de vérifications écrites et nombre réussies | 15 vérifications écrites, 15 réussies | Oui |
 | `grep -rn "Database" app/Controllers app/Views` | Aucun résultat | Oui |
 | `grep -rnE "echo|<html|<div" app/Models` | Aucun résultat | Oui |
 | `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucun résultat | Oui |
@@ -79,9 +79,9 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : `app/models/Pret.php` pour la validation et `tests/modeles.php` pour le test.
+- **Même modification dans la séance 2 : fichiers concernés** : `formulaire.php`, `actions.php` et les fichiers d’affichage des erreurs auraient dû être modifiés.
+- **Conclusion sur la séparation des responsabilités** : Dans le MVC, la règle est centralisée dans le modèle ; dans l’application de la séance 2, elle serait dispersée entre plusieurs fichiers.
 
 ---
 
