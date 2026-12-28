@@ -1,14 +1,10 @@
 <?php
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/autoload.php';
+require RACINE . '/app/helpers.php';
 
-session_start();
+use App\Core\Request;
+use App\Core\Router;
 
-require __DIR__ . '/../src/config.php';
-require __DIR__ . '/../src/db.php';
-require __DIR__ . '/../src/helpers.php';
-require __DIR__ . '/../src/router.php';
-require __DIR__ . '/../src/actions.php';
-
-$routes = require __DIR__ . '/../src/routes.php';
-$methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-
-repartir($methode, chemin_courant(), $routes);
+$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur->repartir(new Request());

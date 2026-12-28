@@ -49,7 +49,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle le chargeur automatique lorsqu’une classe est utilisée . Si le nom du fichier ne correspond pas au nom de la classe, la classe reste inaccessible et une erreur Class not found apparaît
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
