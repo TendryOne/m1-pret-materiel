@@ -35,8 +35,8 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 10h32| 1 | Refactorisation et mise en place des methodes de Equipements dans models/equipements en utilisant la Class Database et les méthodes statiques qui y  sont rattachés | Aucune difficulté rencontrés| |
-| | 2 | | | |
-| | 3 | | | |
+|10h59 | 2 |Trous completes et deplacement de config.php dans config/ et mise en place puis suppression du script essai.php pour effectuer le test de  autoload | Aucune difficulté rencontré | |
+|11h30 | 3 | Mise en place de Request, Controller, Router et des contrôleurs Accueil, Equipement et Pret, puis déplacement des requêtes SQL dans les modèles. | Aucune difficulté majeure | Répartition des méthodes selon les responsabilités MVC et tests des routes avec curl. |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -53,7 +53,7 @@ SQL dans actions.php : déplacement des requêtes dans une couche modèle dédi�
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode `erreur()` est publique pour pouvoir être appelée par les contrôleurs. Regrouper la validation dans `Pret::valider()` évite de répéter les règles dans le contrôleur.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -91,23 +91,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 20 minutes ,  j’ai essayé de séparer les requêtes SQL des contrôleurs et d’organiser les méthodes des modèles, mais je ne savais pas bien comment répartir les responsabilités entre le routeur, les contrôleurs et les modèles.
+- **Prompt envoyé** : « Dans cette partie , explique simplement comment répartir les responsabilités entre Controller, Router, les contrôleurs et les modèles,  N’écris pas tout le code, explique moi juste les idees a principal a faire. »
+- **Réponse retenue (résumé)** : Le routeur choisit la méthode du contrôleur à appeler, le contrôleur lit la requête et utilise les modèles, le modèle contient les requêtes SQL, les validations et les transactions, tandis que Controller fournit les méthodes communes vue(), rediriger() et erreur().
+- **Réponse rejetée ou modifiée, avec la raison** : J’ai rejeté les propositions qui plaçaient du SQL dans les contrôleurs ou qui validaient le formulaire hors de Pret::valider(), car elles ne respectaient pas le cahier des charges.
+- **Vérification effectuée (documentation, test, relecture du code)** : J’ai relu les fichiers MVC et vérifié les règles du cahier des charges avec des recherches sur les contrôleurs, les vues et les modèles.
+- **Apprentissage (une phrase, avec vos mots)** : J’ai compris que chaque classe doit avoir une responsabilité précise : le contrôleur orchestre, le modèle manipule les données et la vue affiche uniquement le résultat.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
