@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU 005828 |
 | **Nom et prénom** |RANAIVOSON Alain Tendry Nomena  |
 | **Date** |28/12/26  |
-| **Durée réelle** | |
+| **Durée réelle** | 4h08min |
 | **Dépôt public** | https://github.com/TendryOne/m1-pret-materiel  |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | seance 04 : partie 6  auto-evaluation et bilan |
 | **Système et version de PHP** | 8.1.6  |
 
 ---
