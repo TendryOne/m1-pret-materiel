@@ -39,7 +39,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |15h58 | 2 | Trous complétés et Refactorisation des  routes dans config/routes.php  | Erreur du paramètres lors du test  de /equipements/3  | La documentation a permis de savoir que flight extrait sous forme de chaine de caractère |
 |16h57 | 3 | Refactorisation et migration de controller et vues , et respect des cahiers de charge et testdes routes et tests/modeles.php | la comprehension de certaines methodes fournis par Flight comme Flight::halt() et l'utilisation de Flight::map() | Consultation de la documentation et question à l'IA sur l'utilisation de ces derniers |
 |18h04 | 4 | Remplissage des Tableaux de comparaison entre Flight et MVC fait  à la main | Aucune difficulté | |
-|18h27 | 5 | | | |
+|18h31 | 5 | Lecture du code Flight : regex des routes, réponse 405 et redirection. | Repérer où Flight décide du statut. | Suivi de `Router::route()` et lecture de `Engine`. |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -58,7 +58,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : En séance 4, mon routeur gérait les routes et erreurs manuellement ; Flight le fait automatiquement, et son code source révèle les détails comme le 405 et la redirection 303.
 
 ---
 
@@ -93,9 +93,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : Dans `vendor/flightphp/core/flight/net/Route.php`, ligne 151, il devient `(?P<id>[0-9]+)`.
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : La réponse est 405, déclenchée dans `Engine.php` ligne 702 puis envoyée par `_methodNotFound()` ligne 912.
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : Flight utilise 303 (`Engine.php`, ligne 928), contre 302 avec `header('Location: ...')` en séance 4.
 
 ---
 
