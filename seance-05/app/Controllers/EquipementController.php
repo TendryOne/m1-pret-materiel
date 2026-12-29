@@ -2,48 +2,47 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
-class EquipementController extends Controller
+class EquipementController
 {
     public function liste(): void
     {
-        $recherche = $this->requete->get('q');
-        $etat = $this->requete->get('etat');
+        $recherche = trim((string) (Flight::request()->query->q ?? ''));
+        $etat = trim((string) Flight::request()->data->etat ?? "");
 
         $equipements = Equipement::tous($recherche);
         if ($etat !== '') {
             $equipements = array_values(array_filter(
                 $equipements,
-                fn (array $equipement): bool => $equipement['etat'] === $etat
+                fn(array $equipement): bool => $equipement['etat'] === $etat
             ));
         }
-
-        $this->vue('liste', [
+        Flight::render("liste", [
             'equipements' => $equipements,
             'q' => $recherche,
             'etat' => $etat,
-        ], 'Équipements');
+        ],);
     }
 
     public function api(): void
     {
-        $this->json(Equipement::tous());
+        Flight::json(Equipement::tous());
     }
 
     public function detail(int $id): void
     {
         $equipement = Equipement::trouver($id);
         if ($equipement === false) {
-            $this->erreur(404, 'Équipement introuvable.');
+            echo 'err';
             return;
         }
 
-        $this->vue('detail', [
+        Flight::render('detail', [
             'equipement' => $equipement,
             'prets' => Pret::deEquipement($id),
-        ], 'Détail de ' . $equipement['reference']);
+        ]);
     }
 }
