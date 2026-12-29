@@ -40,7 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |16h57 | 3 | Refactorisation et migration de controller et vues , et respect des cahiers de charge et testdes routes et tests/modeles.php | la comprehension de certaines methodes fournis par Flight comme Flight::halt() et l'utilisation de Flight::map() | Consultation de la documentation et question à l'IA sur l'utilisation de ces derniers |
 |18h04 | 4 | Remplissage des Tableaux de comparaison entre Flight et MVC fait  à la main | Aucune difficulté | |
 |18h31 | 5 | Lecture du code Flight : regex des routes, réponse 405 et redirection. | Repérer où Flight décide du statut. | Suivi de `Router::route()` et lecture de `Engine`. |
-| | 6 | | | |
+|18h52 | 6 | `Experience C` : Mise en place du catch globale des errreurs | Aucune difficultés rencontrés  | |
 
 ### Questions posées par le TP
 
@@ -139,10 +139,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : On a  juste mis dans config/routes.php un Flight::map("error") avec l'utilisation de  fonction natif  error_log pour la journalisation . Commme error est déja une méthodes implémentée par Flight alors avec map on le remplace par ma fonction de callback
 - **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : Le journal est écrit dans le terminal  et non journalisé d ans un fichier .log
 
 ---
 
