@@ -150,27 +150,27 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer permet d'installer des dépendances  utiles à un projet
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> ``composer.lock` suffit à elle meme dans la versionning parce qu'elle contient dejà tous les dépendances nécessaire à un projet . On ne versionne pas vendor car on peut recupérer toutes les dépendances grace à `composer.lock`. et aussi vendor est un assez gros fichier comme node_modules dans Js donc le versionner prendrais du temps.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> On utilise Flight::route("/exempleDeRoutes", [Class:class ,'methode'])
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> le code est moins court et plus lisible que mon cod MVC fait  maison .
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Il ne fournit ni l'accès aux données  ni validations
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> On utilise un micro-framework car  cela facilite l'ecriture de  code car beaucoup de fonctions assez difficiles à ecrire est dejà implémentés dans le micro-Framework ce qui facilite gravement le développement . L'inconvenient est que l'on doit chercher quelle méthode  fait quoi dans une documentation car on ne sait pas qui fait  quoi .
 
 ---
 
