@@ -5,13 +5,16 @@ namespace App\Controllers;
 use App\Models\Equipement;
 use App\Models\Pret;
 use Flight;
+use function afficher;
+use function erreur;
 
 class EquipementController
 {
     public function liste(): void
     {
-        $recherche = trim((string) (Flight::request()->query->q ?? ''));
-        $etat = trim((string) Flight::request()->data->etat ?? "");
+        $request = Flight::request();
+        $recherche = trim((string) ($request->query->q ?? ''));
+        $etat = trim((string) ($request->query->etat ?? ''));
 
         $equipements = Equipement::tous($recherche);
         if ($etat !== '') {
@@ -20,11 +23,11 @@ class EquipementController
                 fn(array $equipement): bool => $equipement['etat'] === $etat
             ));
         }
-        Flight::render("liste", [
+        afficher('liste', [
             'equipements' => $equipements,
             'q' => $recherche,
             'etat' => $etat,
-        ],);
+        ], 'Équipements');
     }
 
     public function api(): void
@@ -32,17 +35,17 @@ class EquipementController
         Flight::json(Equipement::tous());
     }
 
-    public function detail(int $id): void
+    public function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
         if ($equipement === false) {
-            echo 'err';
-            return;
+            erreur(404, 'Équipement introuvable.');
         }
 
-        Flight::render('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets' => Pret::deEquipement($id),
-        ]);
+        ], 'Détail de ' . $equipement['reference']);
     }
 }

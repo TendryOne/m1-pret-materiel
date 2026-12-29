@@ -2,12 +2,12 @@
 
 namespace App\Controllers;
 
-use Flight;
+use function afficher;
 
 class AccueilController
 {
     public function index(): void
     {
-        Flight::render('accueil', []);
+        afficher('accueil', [], 'Accueil');
     }
 }

@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 |15h31 | 1 | configuration de autoload dans composer.json | une erreur sést affichés  lors des tests  | Correction du dossier models en Models pour correspondre aux normes psr-4 |
 |15h58 | 2 | Trous complétés et Refactorisation des  routes dans config/routes.php  | Erreur du paramètres lors du test  de /equipements/3  | La documentation a permis de savoir que flight extrait sous forme de chaine de caractère |
-| | 3 | | | |
+|16h57 | 3 | Refactorisation et migration de controller et vues , et respect des cahiers de charge et testdes routes et tests/modeles.php | la comprehension de certaines methodes fournis par Flight comme Flight::halt() et l'utilisation de Flight::map() | Consultation de la documentation et question à l'IA sur l'utilisation de ces derniers |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -66,14 +66,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | Retourne 200 | OUI |
+| `GET /equipements/2` |retourne 200 | OUI |
+| `GET /equipements/abc` |retourne 404 en tant que page introuvable c'est a dire qu'il declenche notfound  | OUI |
+| `GET /equipements/999` |retourne 404 en tant que equipement introuvable | OUI |
+| `POST /prets/nouveau` avec des données invalides | retourne des erreurs  | OUI |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | retourne 200 avec message flash| OUI |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | message flash et retourne 200 | OUI |
+| `php tests/modeles.php` |Tous les tests passe | OUI |
 
 ---
 
@@ -91,23 +91,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2 
+- **Essai seul avant le prompt (durée, résultat)** : 10 min , je ne savais pas comment utiliser les Methodes Flight::map() 
+- **Prompt envoyé** : Tu peux m'expliquer l'utilité de Flight::map() et comment l'utiliser?
+- **Réponse retenue (résumé)** : Sans ces map(), il afficherait ses réponses par défaut .
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune  réponse rejetée
+- **Vérification effectuée (documentation, test, relecture du code)** : Consulation de documentation et google
+- **Apprentissage (une phrase, avec vos mots)** : Elle sert à remplacer les fonctions internes de Flight par ma fonction 
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2
+- **Essai seul avant le prompt (durée, résultat)** : 10 min , je ne savais  pas comment je pourrais implémenter afficher()
+- **Prompt envoyé** :  Comment Fontionne Flight::render() si on a un Layout
+- **Réponse retenue (résumé)** : Lorsqu'om utilise Flight::render() avec un layout, il y a deux rendus successifs
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : Documentation
+- **Apprentissage (une phrase, avec vos mots)** :  Pour afficher un layout avec la vue , il faut mettre 2 methodes render  l'un pour le contenu de la page et l'autre pour le layout
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

@@ -1,8 +1,21 @@
 <?php
 
+function afficher(string $gabarit, array $donnees, string $titre): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
+}
+
+function erreur(int $code, string $message)
+{
+    Flight::render('erreur', ['message' => $message], 'contenu');
+    Flight::render('layout', ['titre' => 'Erreur ' . $code], 'pageComp');
+    Flight::halt($code, (string) Flight::view()->get('pageComp'));
+}
+
 function chemin_courant(): string
 {
-    $chemin = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 
