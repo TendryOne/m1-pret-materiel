@@ -38,8 +38,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |15h31 | 1 | configuration de autoload dans composer.json | une erreur sést affichés  lors des tests  | Correction du dossier models en Models pour correspondre aux normes psr-4 |
 |15h58 | 2 | Trous complétés et Refactorisation des  routes dans config/routes.php  | Erreur du paramètres lors du test  de /equipements/3  | La documentation a permis de savoir que flight extrait sous forme de chaine de caractère |
 |16h57 | 3 | Refactorisation et migration de controller et vues , et respect des cahiers de charge et testdes routes et tests/modeles.php | la comprehension de certaines methodes fournis par Flight comme Flight::halt() et l'utilisation de Flight::map() | Consultation de la documentation et question à l'IA sur l'utilisation de ces derniers |
-| | 4 | | | |
-| | 5 | | | |
+|18h04 | 4 | Remplissage des Tableaux de comparaison entre Flight et MVC fait  à la main | Aucune difficulté | |
+|18h27 | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -54,7 +54,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight allège l'écriture de plusieurs fonctions en quelques lignes seulement
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
@@ -71,9 +71,23 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | `GET /equipements/abc` |retourne 404 en tant que page introuvable c'est a dire qu'il declenche notfound  | OUI |
 | `GET /equipements/999` |retourne 404 en tant que equipement introuvable | OUI |
 | `POST /prets/nouveau` avec des données invalides | retourne des erreurs  | OUI |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | retourne 200 avec message flash| OUI |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | message flash et retourne 200 | OUI |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | Réponse de redirection 303 ; après suivi de la redirection, la page cible retourne 200 avec le message flash | OUI |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | Retourne 405 : la route existe, mais elle n’accepte pas GET | OUI |
 | `php tests/modeles.php` |Tous les tests passe | OUI |
+
+---
+
+## Partie 4 : Comparaison de Flight et MVC fait a la main
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---:|
+| Lecture de la méthode et du chemin | `Request::methode()` et `Request::chemin()` lisaient `$_SERVER` et normalisaient le chemin. | Flight lit la méthode pour router la requête ; `Flight::request()->url` fournit le chemin utilisé par la navigation. | ≈ 10 |
+| Correspondance des routes | `Router::repartir()` parcourait le tableau des routes et testait les motifs avec `preg_match()`. | Les routes sont déclarées avec `Flight::route()` ; Flight les parcourt et appelle le contrôleur. | ≈ 30 |
+| Paramètres d'URL | Le routeur récupérait les captures et les convertissait avec `array_map('intval', ...)`. | `@id:[0-9]+` contraint le paramètre ; Flight le transmet comme chaîne et le contrôleur le convertit. | ≈ 5 |
+| Lecture de GET et POST | `Request::get()` et `Request::post()` lisaient directement `$_GET` et `$_POST`. | Les contrôleurs lisent les propriétés `query` et `data` de `Flight::request()`. | ≈ 10 |
+| Rendu des vues | `Controller::vue()` utilisait `ob_start()`, `require` et un tampon pour insérer le contenu dans le layout. | `Flight::render()` rend la vue de contenu et l'insère dans `layout.php`. | ≈ 7 |
+| Réponses 404 et 405 | Le routeur distinguait lui-même l'URL inconnue (404) de la méthode incorrecte (405), puis rendait la page d'erreur. | `Flight::map('notFound', ...)` personnalise le 404 ; Flight renvoie 405 par défaut si la route existe mais n'accepte pas la méthode demandée. | ≈ 10 |
+| Redirection | `Controller::rediriger()` envoyait `Location` puis arrêtait le script ; le statut par défaut était 302. | `Flight::redirect()` effectue la redirection avec le statut par défaut 303. | ≈ 4 |
+| Chargement des classes | `app/autoload.php` contenait un chargeur écrit à la main pour l'espace de noms `App\`. | Composer charge les classes via la règle PSR-4 déclarée dans `composer.json`  | ≈ 20 |
 
 ---
 
